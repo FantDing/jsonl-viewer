@@ -1,0 +1,26 @@
+[package]
+name = "jsonl-viewer"
+version = "0.1.0"
+description = "A desktop JSONL line viewer"
+authors = ["JSONL Viewer"]
+edition = "2021"
+
+[lib]
+name = "jsonl_viewer_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[[bin]]
+name = "jsonl-viewer"
+path = "src/main.rs"
+
+[build-dependencies]
+tauri-build = { version = "2.6.2", features = [] }
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order", "arbitrary_precision"] }
+tauri = { version = "2.11.2", features = [] }
+tauri-plugin-dialog = "2.7.1"
+
+[dev-dependencies]
+tempfile = "3"
